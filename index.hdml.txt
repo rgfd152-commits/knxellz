@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>รักเค้ามั้ย</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+<style>
+* {
+box-sizing: border-box;
+}
+body {
+font-family: 'Itim', cursive;
+margin: 0;
+padding: 0;
+height: 100vh;
+background: linear-gradient(135deg, #ffe6f0, #ccf2ff);
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+overflow: hidden;
+text-align: center;
+}
+
+#loveText {
+font-size: 40px;
+color: #ff4d88;
+transition: font-size 0.3s, transform 0.3s;
+margin-bottom: 20px;
+}
+
+p {
+font-size: 24px;
+color: #444;
+margin: 10px;
+}
+
+button {
+font-size: 20px;
+margin: 10px;
+padding: 12px 28px;
+border: none;
+border-radius: 20px;
+background-color: #ff99cc;
+color: white;
+cursor: pointer;
+transition: 0.3s;
+box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+button:hover {
+background-color: #ff66b2;
+transform: scale(1.05);
+}
+
+.heart {
+position: absolute;
+font-size: 24px;
+animation: float 2s ease-out forwards;
+}
+
+@keyframes float {
+0% {
+transform: translateY(0);
+opacity: 1;
+}
+100% {
+transform: translateY(-200px);
+opacity: 0;
+}
+}
+
+@media screen and (max-width: 600px) {
+#loveText {
+font-size: 30px;
+}
+
+p {
+font-size: 20px;
+}
+
+button {
+font-size: 18px;
+padding: 10px 20px;
+}
+}
+</style>
+</head>
+<body>
+
+<div id="loveText">รัก</div>
+<p>รักเค้ามั้ย?</p>
+<button onclick="yesLove()">รัก</button>
+<button id="noBtn" onclick="noLove()">ไม่รัก</button>
+<audio id="ding" src="https://www.soundjay.com/button/beep-07.mp3" preload="auto"></audio>
+
+<script>
+let size = 40;
+const ding = document.getElementById("ding");
+
+function yesLove() {
+alert("เย้~ เค้าก็รักอ้วนน้าาาาา 💕");
+createHearts();
+ding.play();
+}
+
+function noLove() {
+size += 10;
+const loveText = document.getElementById("loveText");
+loveText.style.fontSize = size + "px";
+loveText.style.transform = "scale(1.2) rotate(5deg)";
+setTimeout(() => {
+loveText.style.transform = "scale(1)";
+}, 200);
+}
+
+const noBtn = document.getElementById("noBtn");
+
+// สำหรับมือถือ + คอม
+function moveButton() {
+const x = Math.random() * (window.innerWidth - 100);
+const y = Math.random() * (window.innerHeight - 100);
+noBtn.style.position = "absolute";
+noBtn.style.left = `${x}px`;
+noBtn.style.top = `${y}px`;
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+function createHearts() {
+for (let i = 0; i < 10; i++) {
+const heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerText = "❤️";
+heart.style.left = Math.random() * window.innerWidth + "px";
+heart.style.bottom = "0px";
+document.body.appendChild(heart);
+setTimeout(() => {
+heart.remove();
+}, 2000);
+}
+}
+</script>
+
+</body>
+</html>
